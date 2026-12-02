@@ -24,16 +24,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Sub_Vision implements VisionProcessor {
-    private final Mat hsv = new Mat();
-    private final Mat mask = new Mat();
-    private final Mat hierarchy = new Mat();
-    private final Mat kernel = Imgproc.getStructuringElement(
+    private final Mat hsvImage = new Mat();
+    private final Mat purpleMask = new Mat();
+    private final Mat cleaner = Imgproc.getStructuringElement(
             Imgproc.MORPH_RECT,
             new org.opencv.core.Size(3, 3)
     );
 
-    private final List<MatOfPoint> contours = new ArrayList<>();
-    private final List<Rect> boxes = new ArrayList<>();
+    private final List<MatOfPoint> detectedShapes = new ArrayList<>();
+    private final List<Rect> detectedBoxes = new ArrayList<>();
 
     private volatile Point largestCenter;
 
@@ -69,47 +68,48 @@ public class Sub_Vision implements VisionProcessor {
                 new Point(123, 30)//432
         );
 
-        Mat M = Imgproc.getPerspectiveTransform(screenPoints, destinationPoints);
+        Mat warpingMatrix = Imgproc.getPerspectiveTransform(screenPoints, destinationPoints);
 
         Imgproc.warpPerspective(
                 frame,
                 frame,
-                M,
+                warpingMatrix,
                 new org.opencv.core.Size(640*2, 480*2)
         );
-        //Imgproc.warpPerspective();
-        Imgproc.cvtColor(frame, hsv, Imgproc.COLOR_RGB2HSV);
 
-        Core.inRange(hsv, new Scalar(125, 100, 50),
-                new Scalar(155, 255, 255), mask);
+        Imgproc.cvtColor(frame, hsvImage, Imgproc.COLOR_RGB2HSV);
 
-        Imgproc.morphologyEx(mask, mask, Imgproc.MORPH_OPEN, kernel);
-        Imgproc.morphologyEx(mask, mask, Imgproc.MORPH_CLOSE, kernel);
+        Core.inRange(hsvImage, new Scalar(125, 100, 50),
+                new Scalar(155, 255, 255), purpleMask);
 
-        for (MatOfPoint contour : contours) {
+        Imgproc.morphologyEx(purpleMask, purpleMask, Imgproc.MORPH_OPEN, cleaner);
+        Imgproc.morphologyEx(purpleMask, purpleMask, Imgproc.MORPH_CLOSE, cleaner);
+
+        for (MatOfPoint contour : detectedShapes) {
             contour.release();
         }
 
-        contours.clear();
-        boxes.clear();
+        detectedShapes.clear();
+        detectedBoxes.clear();
         largestCenter = null;
 
         Imgproc.findContours(
-                mask, contours, hierarchy,
+                purpleMask, detectedShapes, new Mat(),
                 Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_TC89_KCOS
         );
 
         double largestArea = 100;
+        double smallestArea = 50;
 
-        for (MatOfPoint contour : contours) {
+        for (MatOfPoint contour : detectedShapes) {
             double area = Imgproc.contourArea(contour);
 
-            if (area < 100) {
+            if (area > smallestArea && area < largestArea) {
                 continue;
             }
 
             Rect box = Imgproc.boundingRect(contour);
-            boxes.add(box);
+            detectedBoxes.add(box);
 
             if (area > largestArea) {
                 largestArea = area;
@@ -132,11 +132,11 @@ public class Sub_Vision implements VisionProcessor {
             float scaleCanvasDensity,
             Object userContext
     ) {
-        float scaleX = onscreenWidth / 640.0f /2;
-        float scaleY = onscreenHeight / 480.0f /2;
+        float scaleX = onscreenWidth / 640.0f;
+        float scaleY = onscreenHeight / 480.0f;
 
-        synchronized (boxes) {
-            for (Rect box : boxes) {
+        synchronized (detectedBoxes) {
+            for (Rect box : detectedBoxes) {
                 canvas.drawRect(
                         box.x * scaleX,
                         box.y * scaleY,
