@@ -62,6 +62,10 @@ public class Sub_DriveTrain {
         return drivePowers;
     }
 
+    public double getHeading() {
+        return Math.toDegrees(follower.pose().heading());
+    }
+
     public void snippetGoHome() {
         Pose currentPose = follower.pose();
         Path toHome = Paths.line(currentPose, Pose.zero()).linear(currentPose, Pose.zero());
