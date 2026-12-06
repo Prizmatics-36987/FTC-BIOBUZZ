@@ -36,10 +36,6 @@ public class Sub_Turret {
         turretMotor.setPower(power);
     }
 
-    public int getPosition() {
-        return turretMotor.getCurrentPosition();
-    }
-
     public double getPositionInDegrees() {
         return turretMotor.getCurrentPosition() / ticksToDegrees;
     }

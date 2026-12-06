@@ -43,10 +43,6 @@ public class Sub_Outtake {
         turret.moveToPosition(position);
     }
 
-    public int getTurretPosition() {
-        return turret.getPosition();
-    }
-
     public double getTurretPositionInDegrees() {
         return turret.getPositionInDegrees();
     }
