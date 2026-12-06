@@ -27,7 +27,7 @@ public class A_TestTurret extends OpMode {
 
     @Override
     public void loop() {
-        TARGET = (int) driveTrain.getHeading();
+        TARGET = (int) -driveTrain.getHeading();
 
         telemetry.addData("pos: ", outtake.getTurretPositionInDegrees());
         telemetry.addData("target:", TARGET);
