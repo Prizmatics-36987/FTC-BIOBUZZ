@@ -26,7 +26,7 @@ public class Sub_Turret {
         ticksToDegrees = turretMotor.getMotorType().getTicksPerRev() / 360d;
     }
 
-    public void moveToPosition(int positionDegrees) {
+    private void moveToPosition(int positionDegrees) {
         double currentTicks = turretMotor.getCurrentPosition();
         double targetTicks = positionDegrees * ticksToDegrees;
 
@@ -36,19 +36,9 @@ public class Sub_Turret {
         turretMotor.setPower(power);
     }
 
-    public double getPositionInDegrees() {
-        return turretMotor.getCurrentPosition() / ticksToDegrees;
-    }
+    public void moveToPositionFieldCentric(int positionDegrees, double heading) {
+        int accountForHeading = (int) -heading;
 
-    public void setProportional(double p){
-        pidController.setP(p);
-    }
-
-    public void setDerivative(double d){
-        pidController.setD(d);
-    }
-
-    public void setIntegral(double i) {
-        pidController.setI(i);
+        moveToPosition(positionDegrees + accountForHeading);
     }
 }

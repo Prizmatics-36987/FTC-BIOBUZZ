@@ -39,23 +39,7 @@ public class Sub_Outtake {
         setDirection(getDirection().inverted());
     }
 
-    public void moveTurretToPosition(int position) {
-        turret.moveToPosition(position);
-    }
-
-    public double getTurretPositionInDegrees() {
-        return turret.getPositionInDegrees();
-    }
-
-    public void setProportional(double p){
-        turret.setProportional(p);
-    }
-
-    public void setDerivative(double d){
-        turret.setDerivative(d);
-    }
-
-    public void setIntegral(double i) {
-        turret.setIntegral(i);
+    public void moveTurretToPosition(int position, double heading) {
+        turret.moveToPositionFieldCentric(position, heading);
     }
 }
