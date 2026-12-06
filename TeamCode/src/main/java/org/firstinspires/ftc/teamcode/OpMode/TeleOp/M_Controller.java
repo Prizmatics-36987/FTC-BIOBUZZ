@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpMode.TeleOp;
 
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -18,6 +20,8 @@ public class M_Controller extends OpMode {
 
     final double INTAKE_POWER = 0.75;
     final double OUTTAKE_POWER = 0.75;
+
+    final Pose HIVE_POSITION = PoseFactory.degrees().of(50, 50, 0); // TODO change to actual position
 
     @Override
     public void init() {
@@ -46,6 +50,7 @@ public class M_Controller extends OpMode {
             outtake_active = !outtake_active;
         }
 
+        outtake.moveTurretToPosition(0, driveTrain.getHeading()); // TODO change 0 to the direction to the hive
         intake.setPower(intake_active ? INTAKE_POWER : 0);
         outtake.setPower(outtake_active ? OUTTAKE_POWER : 0);
     }
