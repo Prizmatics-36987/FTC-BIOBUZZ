@@ -50,7 +50,6 @@ public class M_Controller extends OpMode {
             outtake_active = !outtake_active;
         }
 
-        outtake.moveTurretToPosition(0, driveTrain.getHeading()); // TODO change 0 to the direction to the hive
         intake.setPower(intake_active ? INTAKE_POWER : 0);
         outtake.setPower(outtake_active ? OUTTAKE_POWER : 0);
     }
