@@ -1,44 +1,46 @@
 package org.firstinspires.ftc.teamcode.SubSystems;
 
-import com.arcrobotics.ftclib.controller.PIDController;
+import com.arcrobotics.ftclib.controller.PController;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Sub_Turret {
+    private HardwareMap hardwareMap;
+    private final DcMotor motor;
+    public final double ticksPerTurretDegree;
+    public final double motorRotationPerTurretRotation  = 2.75;
+    public final double ticksPerRev = 1425.1;
 
-    private final PIDController pidController;
-
-    private final double ticksToDegrees;
-
-    private final DcMotor turretMotor;
-
+    private final PController pController;
+    private double p = 0.0089;
     public Sub_Turret(HardwareMap hardwareMap) {
-        double proportional = 0.01;
-        double derivative = 0.0002;
+        this.hardwareMap = hardwareMap;
 
-        pidController = new PIDController(proportional, 0, derivative);
-        turretMotor = hardwareMap.dcMotor.get("turret");
+        motor = hardwareMap.dcMotor.get("turret");
+        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        double ticksPerTurretRev = ticksPerRev * motorRotationPerTurretRotation;
+        ticksPerTurretDegree = ticksPerTurretRev / 360;
 
-        ticksToDegrees = turretMotor.getMotorType().getTicksPerRev() / 360d;
+        pController = new PController(p);
     }
 
-    private void moveToPosition(int positionDegrees) {
-        double currentTicks = turretMotor.getCurrentPosition();
-        double targetTicks = positionDegrees * ticksToDegrees;
+    public void moveToTarget(double targetInDegrees) {
+        double currentPos = getCurrentPosition();
+        double targetPos = targetInDegrees * ticksPerTurretDegree;
 
-        double pdCalculation = pidController.calculate(currentTicks, targetTicks);
-        double power = Math.max(-1.0, Math.min(1.0, pdCalculation));
+        double power = pController.calculate(currentPos, targetPos);
+        power = Math.max(-1, Math.min(power, 1));
 
-        turretMotor.setPower(power);
+        motor.setPower(power);
     }
 
-    public void moveToPositionFieldCentric(int positionDegrees, double heading) {
-        int accountForHeading = (int) -heading;
+    public void updateProportional(double p) {
+        pController.setP(p);
+    }
 
-        moveToPosition(positionDegrees + accountForHeading);
+    public double getCurrentPosition() {
+        return motor.getCurrentPosition();
     }
 }

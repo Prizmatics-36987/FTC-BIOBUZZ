@@ -7,8 +7,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Sub_Outtake {
     private final DcMotor outtakeLeft, outtakeRight;
 
-    private final Sub_Turret turret;
-
     public Sub_Outtake(HardwareMap hardwareMap) {
         outtakeLeft = hardwareMap.dcMotor.get("outtake_left");
         outtakeRight = hardwareMap.dcMotor.get("outtake_right");
@@ -17,8 +15,6 @@ public class Sub_Outtake {
 
         outtakeLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         outtakeRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-
-        turret = new Sub_Turret(hardwareMap);
     }
 
     public void setPower(double power) {
@@ -37,9 +33,5 @@ public class Sub_Outtake {
 
     public void reverseDirection() {
         setDirection(getDirection().inverted());
-    }
-
-    public void moveTurretToPosition(int position, double heading) {
-        turret.moveToPositionFieldCentric(position, heading);
     }
 }
