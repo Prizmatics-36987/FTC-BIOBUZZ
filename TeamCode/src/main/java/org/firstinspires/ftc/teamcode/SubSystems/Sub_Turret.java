@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.SubSystems;
 
 import com.arcrobotics.ftclib.controller.PController;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Sub_Turret {
@@ -27,7 +28,7 @@ public class Sub_Turret {
     }
 
     public void moveToTarget(double targetInDegrees) {
-        double currentPos = getCurrentPosition();
+        double currentPos = getMotorCurrentPositionInTicks();
         double targetPos = targetInDegrees * ticksPerTurretDegree;
 
         double power = pController.calculate(currentPos, targetPos);
@@ -40,7 +41,11 @@ public class Sub_Turret {
         pController.setP(p);
     }
 
-    public double getCurrentPosition() {
+    public double getMotorCurrentPositionInTicks() {
         return motor.getCurrentPosition();
+    }
+
+    public double getTurretCurrentPositionInDegrees() {
+        return getMotorCurrentPositionInTicks() / ticksPerTurretDegree;
     }
 }

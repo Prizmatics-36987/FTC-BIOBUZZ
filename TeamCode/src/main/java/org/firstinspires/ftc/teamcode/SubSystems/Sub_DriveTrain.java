@@ -71,4 +71,8 @@ public class Sub_DriveTrain {
         Path toHome = Paths.line(currentPose, Pose.zero()).linear(currentPose, Pose.zero());
         follower.follow(toHome);
     }
+
+    public Follower getFollower() {
+        return follower;
+    }
 }
