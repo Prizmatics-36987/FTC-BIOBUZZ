@@ -2,21 +2,17 @@ package org.firstinspires.ftc.teamcode.SubSystems;
 
 import com.arcrobotics.ftclib.controller.PController;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Sub_Turret {
-    private HardwareMap hardwareMap;
     private final DcMotor motor;
     public final double ticksPerTurretDegree;
     public final double motorRotationPerTurretRotation  = 2.75;
     public final double ticksPerRev = 1425.1;
 
     private final PController pController;
-    private double p = 0.0089;
+    private final double p = 0.0089;
     public Sub_Turret(HardwareMap hardwareMap) {
-        this.hardwareMap = hardwareMap;
-
         motor = hardwareMap.dcMotor.get("turret");
         motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
