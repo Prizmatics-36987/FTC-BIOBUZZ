@@ -5,15 +5,18 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_DriveTrain;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Intake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Outtake;
+import org.firstinspires.ftc.teamcode.SubSystems.Sub_Turret;
 
 @TeleOp(name="M_Controller", group="Linear OpMode")
 public class M_Controller extends OpMode {
     Sub_DriveTrain driveTrain;
     Sub_Intake intake;
     Sub_Outtake outtake;
+    Sub_Turret turret;
 
     boolean intake_active = false;
     boolean outtake_active = false;
@@ -21,13 +24,14 @@ public class M_Controller extends OpMode {
     final double INTAKE_POWER = 0.75;
     final double OUTTAKE_POWER = 0.75;
 
-    final Pose HIVE_POSITION = PoseFactory.degrees().of(50, 50, 0); // TODO change to actual position
+    private final Pose hivePose = PoseFactory.degrees().of(35, 35, 90);
 
     @Override
     public void init() {
         driveTrain = new Sub_DriveTrain(hardwareMap, gamepad1);
         intake = new Sub_Intake(hardwareMap);
         outtake = new Sub_Outtake(hardwareMap);
+        turret = new Sub_Turret(hardwareMap);
     }
 
     @Override
@@ -38,19 +42,35 @@ public class M_Controller extends OpMode {
             driveTrain.snippetGoHome();
         }
 
-        if (gamepad1.xWasPressed()) {
+        if (gamepad1.squareWasPressed()) {
             driveTrain.setHome();
         }
 
-        if (gamepad1.aWasPressed()) {
+        if (gamepad1.crossWasPressed()) {
+//            driveTrain.snippetShoot();
+//            outtake_active = true;
+            telemetry.addLine("snippet...");
+        }
+
+        if (gamepad1.triangleWasPressed()) {
             intake_active = !intake_active;
         }
 
-        if (gamepad1.bWasPressed()) {
+        if (gamepad1.circleWasPressed()) {
             outtake_active = !outtake_active;
         }
 
         intake.setPower(intake_active ? INTAKE_POWER : 0);
         outtake.setPower(outtake_active ? OUTTAKE_POWER : 0);
+
+        Pose pose = driveTrain.getFollower().pose();
+
+        double targetHeading = Math.atan2(hivePose.y() - pose.y(), hivePose.x() - pose.x());
+        targetHeading = Math.toDegrees(targetHeading - pose.heading());
+        double delta = AngleUnit.normalizeDegrees(targetHeading - turret.getTurretCurrentPositionInDegrees());
+        turret.moveToTarget(delta + turret.getTurretCurrentPositionInDegrees());
+
+        telemetry.addData("pos: ", pose);
+        telemetry.update();
     }
 }
