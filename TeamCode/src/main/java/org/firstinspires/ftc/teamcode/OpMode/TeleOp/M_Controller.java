@@ -42,10 +42,6 @@ public class M_Controller extends OpMode {
             driveTrain.snippetGoHome();
         }
 
-        if (gamepad1.squareWasPressed()) {
-            driveTrain.setHome();
-        }
-
         if (gamepad1.crossWasPressed()) {
 //            driveTrain.snippetShoot();
 //            outtake_active = true;
