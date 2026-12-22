@@ -43,7 +43,7 @@ public class A_TestMarrow extends OpMode {
 
         follower.setPose(start);
 
-        PathResult path =  Weaver.builder()
+        PathResult path = Weaver.builder()
                 .start(PedroPathingConverter.toPoint(start))
                 .addObstacle(new CircleZone(PedroPathingConverter.toPoint(obstacle), 5))
                 .addTarget(PedroPathingConverter.toPoint(pollen))
