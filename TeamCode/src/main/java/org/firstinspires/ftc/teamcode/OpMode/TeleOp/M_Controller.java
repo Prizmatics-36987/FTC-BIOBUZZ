@@ -10,9 +10,12 @@ import org.firstinspires.ftc.teamcode.SubSystems.Sub_DriveTrain;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Intake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Outtake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Turret;
+import org.firstinspires.ftc.teamcode.tools.Alliance;
 
 @TeleOp(name="M_Controller", group="Linear OpMode")
 public class M_Controller extends OpMode {
+    Alliance alliance;
+
     Sub_DriveTrain driveTrain;
     Sub_Intake intake;
     Sub_Outtake outtake;
@@ -32,6 +35,8 @@ public class M_Controller extends OpMode {
         intake = new Sub_Intake(hardwareMap);
         outtake = new Sub_Outtake(hardwareMap);
         turret = new Sub_Turret(hardwareMap);
+
+        alliance = Alliance.RED;
     }
 
     @Override
@@ -43,7 +48,7 @@ public class M_Controller extends OpMode {
         }
 
         if (gamepad1.crossWasPressed()) {
-//            driveTrain.snippetShoot();
+//            driveTrain.snippetShoot(alliance);
 //            outtake_active = true;
 //            try {
 //                TimeUnit.SECONDS.sleep(5);
