@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.SubSystems;
 
 import com.arcrobotics.ftclib.controller.PController;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class Sub_Turret {
     private final DcMotor motor;
@@ -43,5 +46,14 @@ public class Sub_Turret {
 
     public double getTurretCurrentPositionInDegrees() {
         return getMotorCurrentPositionInTicks() / ticksPerTurretDegree;
+    }
+
+    public void lookToPose(Pose currentPose, Pose targetPose) {
+        double currentTurretPosition = getTurretCurrentPositionInDegrees();
+
+        double targetHeading = Math.atan2(targetPose.y() - currentPose.y(), targetPose.x() - currentPose.x());
+        double headingWithRobotOffset = Math.toDegrees(targetHeading - 90 - currentPose.heading());
+        double delta = AngleUnit.normalizeDegrees(headingWithRobotOffset - currentTurretPosition);
+        moveToTarget(delta + currentTurretPosition);
     }
 }

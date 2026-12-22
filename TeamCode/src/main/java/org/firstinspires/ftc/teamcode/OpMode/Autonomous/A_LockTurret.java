@@ -35,10 +35,7 @@ public class A_LockTurret extends OpMode {
 
         Pose pose = follower.pose();
 
-        double targetHeading = Math.atan2(hivePose.y() - pose.y(), hivePose.x() - pose.x());
-        targetHeading = Math.toDegrees(targetHeading - pose.heading());
-        double delta = AngleUnit.normalizeDegrees(targetHeading - turret.getTurretCurrentPositionInDegrees());
-        turret.moveToTarget(delta + turret.getTurretCurrentPositionInDegrees());
+        turret.lookToPose(pose, hivePose);
 
         driveTrain.drive();
         telemetry.update();
