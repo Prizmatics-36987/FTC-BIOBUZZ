@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.tools;
 
 public interface OrderedEnum<E extends Enum<E>> {
-
     int ordinal();
 
     default E next() {
