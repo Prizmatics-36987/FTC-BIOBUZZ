@@ -45,6 +45,13 @@ public class M_Controller extends OpMode {
         if (gamepad1.crossWasPressed()) {
 //            driveTrain.snippetShoot();
 //            outtake_active = true;
+//            try {
+//                TimeUnit.SECONDS.sleep(5);
+//            } catch (InterruptedException e) {
+//                throw new RuntimeException(e);
+//            }
+//            outtake_active = false;
+
             telemetry.addLine("snippet...");
         }
 
