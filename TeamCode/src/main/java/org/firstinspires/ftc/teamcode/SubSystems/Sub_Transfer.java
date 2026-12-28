@@ -8,7 +8,7 @@ public class Sub_Transfer {
 
     public Sub_Transfer(HardwareMap hardwareMap) {
         transfer = hardwareMap.crservo.get("transfer");
-        transfer.setDirection(CRServo.Direction.FORWARD);
+        transfer.setDirection(CRServo.Direction.REVERSE);
     }
 
     public void setPower(double power) {
