@@ -11,6 +11,7 @@ import com.skeletonarmy.marrow.weaver.PathConfig;
 import com.skeletonarmy.marrow.weaver.PathResult;
 import com.skeletonarmy.marrow.weaver.PedroPathingConverter;
 import com.skeletonarmy.marrow.weaver.Weaver;
+import com.skeletonarmy.marrow.weaver.WeaverBuilder;
 import com.skeletonarmy.marrow.zones.CircleZone;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -21,16 +22,18 @@ public class A_TestMarrow extends OpMode {
 
     Pose start;
     Pose obstacle;
-    Pose pollen;
-    Pose pollen2;
+
+    Pose[] pollens;
+
+    PathConfig weaverPathConfig;
 
     @Override
     public void init() {
-        Weaver.setConfig(new PathConfig()
+        weaverPathConfig = new PathConfig()
                 .intakeWidth(5)
                 .robotWidth(16.5)
-                .robotHeight(14)
-        );
+                .robotHeight(14);
+        Weaver.setConfig(weaverPathConfig);
 
         follower = Constants.create(hardwareMap);
 
@@ -38,18 +41,21 @@ public class A_TestMarrow extends OpMode {
 
         start = poseFactory.of(10, 10, 90);
         obstacle = poseFactory.of(23, 45, 90);
-        pollen = poseFactory.of(35, 70, 90);
-        pollen2 = poseFactory.of(52, 35, 90);
+
+        pollens = new Pose[2];
+        pollens[0] = poseFactory.of(35, 70, 90);
+        pollens[1] = poseFactory.of(52, 35, 90);
 
         follower.setPose(start);
 
-        PathResult path = Weaver.builder()
-                .start(PedroPathingConverter.toPoint(start))
-                .addObstacle(new CircleZone(PedroPathingConverter.toPoint(obstacle), 5))
-                .addTarget(PedroPathingConverter.toPoint(pollen))
-                .addTarget(PedroPathingConverter.toPoint(pollen2))
-                .ordered()
-                .build();
+        WeaverBuilder weaverBuilder = new WeaverBuilder()
+                .start(PedroPathingConverter.toPoint(start));
+        weaverBuilder
+                .addObstacle(new CircleZone(PedroPathingConverter.toPoint(obstacle), 5));
+        for (Pose pollenPose : pollens) {
+            weaverBuilder.addTarget(PedroPathingConverter.toPoint(pollenPose));
+        }
+        PathResult path = weaverBuilder.ordered().build();
 
         follower.follow(PedroPathingConverter.toPath(path));
     }
@@ -67,7 +73,7 @@ public class A_TestMarrow extends OpMode {
     }
 
     private void goHome(Pose currentPose) {
-        Path toHome = Paths.line(currentPose, start).linear(currentPose, start);
+        Path toHome = Paths.line(currentPose, start);
         follower.follow(toHome);
     }
 }
