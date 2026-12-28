@@ -22,4 +22,8 @@ public class Sub_Intake {
                 motor.getDirection().inverted()
         );
     }
+
+    public void stop() {
+        motor.setPower(0.0);
+    }
 }

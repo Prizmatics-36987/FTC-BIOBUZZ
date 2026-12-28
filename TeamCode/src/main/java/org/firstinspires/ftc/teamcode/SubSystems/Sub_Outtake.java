@@ -34,4 +34,9 @@ public class Sub_Outtake {
     public void reverseDirection() {
         setDirection(getDirection().inverted());
     }
+
+    public void stop() {
+        outtakeLeft.setPower(0.0);
+        outtakeRight.setPower(0.0);
+    }
 }

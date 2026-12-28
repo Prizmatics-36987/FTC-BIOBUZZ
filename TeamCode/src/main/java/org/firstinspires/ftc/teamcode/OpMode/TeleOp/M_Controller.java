@@ -30,7 +30,7 @@ public class M_Controller extends OpMode {
     boolean transfer_active = false;
 
     final double INTAKE_POWER = 0.75;
-    final double OUTTAKE_POWER = 0.75;
+    final double OUTTAKE_POWER = 0.38;
     final double TRANSFER_POWER = 1.0;
 
     private final Pose hivePose = PoseFactory.degrees().of(35, 35, 90);

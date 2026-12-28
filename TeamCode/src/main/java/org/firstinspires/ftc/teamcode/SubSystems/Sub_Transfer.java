@@ -16,4 +16,8 @@ public class Sub_Transfer {
         assert power <=  1.0;
         transfer.setPower(power);
     }
+
+    public void stop() {
+        transfer.setPower(0.0);
+    }
 }
