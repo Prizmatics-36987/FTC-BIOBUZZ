@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name="A_Full", group="Linear OpMode")
 public class A_Full extends OpMode {
-
     Follower follower;
     final PoseFactory poseFactory = PoseFactory.degrees();
 
