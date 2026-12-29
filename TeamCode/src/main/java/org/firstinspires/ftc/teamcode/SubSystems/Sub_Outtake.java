@@ -22,6 +22,11 @@ public class Sub_Outtake {
         outtakeRight.setPower(power);
     }
 
+    public double getPower() {
+        assert outtakeLeft.getPower() == outtakeRight.getPower();
+        return outtakeLeft.getPower();
+    }
+
     public void setDirection(DcMotorSimple.Direction direction) {
         outtakeLeft.setDirection(direction);
         outtakeRight.setDirection(direction.inverted());

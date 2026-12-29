@@ -16,6 +16,9 @@ public class Sub_Intake {
     public void setPower(double power) {
         motor.setPower(power);
     }
+    public double getPower() {
+        return motor.getPower();
+    }
 
     public void reverseDirection() {
         motor.setDirection(

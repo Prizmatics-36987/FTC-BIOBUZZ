@@ -88,6 +88,10 @@ public class A_Full extends OpMode {
             }
         }
         telemetry.addData("Follower Busy: ", follower.isBusy());
+        telemetry.addData("Intake Power: ", intake.getPower());
+        telemetry.addData("Transfer Power: ", transfer.getPower());
+        telemetry.addData("Outtake Active: ", outtake.getPower());
+        telemetry.addData("Pose: ", follower.pose());
         follower.update();
     }
 }
