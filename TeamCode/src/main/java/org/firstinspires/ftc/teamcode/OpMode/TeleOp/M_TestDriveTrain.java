@@ -17,9 +17,5 @@ public class M_TestDriveTrain extends OpMode {
     @Override
     public void loop() {
         driveTrain.drive();
-
-        if (gamepad1.touchpadWasPressed()) {
-            driveTrain.snippetGoHome();
-        }
     }
 }

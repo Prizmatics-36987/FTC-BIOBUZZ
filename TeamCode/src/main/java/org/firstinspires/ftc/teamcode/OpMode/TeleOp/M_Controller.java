@@ -11,12 +11,9 @@ import org.firstinspires.ftc.teamcode.SubSystems.Sub_Intake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Outtake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Transfer;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Turret;
-import org.firstinspires.ftc.teamcode.tools.Alliance;
 
 @TeleOp(name="M_Controller", group="Linear OpMode")
 public class M_Controller extends OpMode {
-    Alliance alliance;
-
     Sub_DriveTrain driveTrain;
     Sub_Intake intake;
     Sub_Outtake outtake;
@@ -30,7 +27,7 @@ public class M_Controller extends OpMode {
     boolean transfer_active = false;
 
     final double INTAKE_POWER = 0.75;
-    final double OUTTAKE_POWER = 0.38;
+    double outtakePower = 0.40;
     final double TRANSFER_POWER = 1.0;
 
     private final Pose hivePose = PoseFactory.degrees().of(35, 35, 90);
@@ -42,30 +39,12 @@ public class M_Controller extends OpMode {
         outtake = new Sub_Outtake(hardwareMap);
         turret = new Sub_Turret(hardwareMap);
         transfer = new Sub_Transfer(hardwareMap);
-
-        alliance = Alliance.RED;
+        transfer = new Sub_Transfer(hardwareMap);
     }
 
     @Override
     public void loop() {
         driveTrain.drive();
-
-        if (gamepad1.touchpadWasPressed()) {
-            driveTrain.snippetGoHome();
-        }
-
-        if (gamepad1.crossWasPressed()) {
-//            driveTrain.snippetShoot(alliance);
-//            outtake_active = true;
-//            try {
-//                TimeUnit.SECONDS.sleep(5);
-//            } catch (InterruptedException e) {
-//                throw new RuntimeException(e);
-//            }
-//            outtake_active = false;
-
-            telemetry.addLine("snippet...");
-        }
 
         if (gamepad1.triangleWasPressed()) {
             intake_active = !intake_active;
@@ -74,7 +53,7 @@ public class M_Controller extends OpMode {
 
         if (gamepad1.circleWasPressed()) {
             outtake_active = !outtake_active;
-            outtake.setPower(outtake_active ? OUTTAKE_POWER : 0);
+            outtake.setPower(outtake_active ? outtakePower : 0);
         }
 
         if (gamepad1.squareWasPressed()) {
@@ -93,9 +72,9 @@ public class M_Controller extends OpMode {
         telemetry.addData("Transfer Active: ", transfer_active);
         telemetry.addData("Outtake Active: ", outtake_active);
         telemetry.addData("Intake Active: ", intake_active);
-        telemetry.addData("Transfer Power: ", TRANSFER_POWER);
-        telemetry.addData("Outtake Power: ", OUTTAKE_POWER);
-        telemetry.addData("Intake Power: ", INTAKE_POWER);
+        telemetry.addData("Intake Power (constant): ", INTAKE_POWER);
+        telemetry.addData("Transfer Power (constant): ", TRANSFER_POWER);
+        telemetry.addData("Outtake Power: ", outtakePower);
         telemetry.update();
     }
 }

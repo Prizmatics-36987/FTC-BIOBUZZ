@@ -19,7 +19,7 @@ public class A_Full extends OpMode {
     final PoseFactory poseFactory = PoseFactory.degrees();
 
     final Pose startPose = poseFactory.of(132, 132, 270);
-    final Pose shootingPose = poseFactory.of(84, 132, 270);
+    final Pose shootingPose = poseFactory.of(82, 132, 270); // 2 inches left of center (x=82)
     final Pose endPose = poseFactory.of(132, 36, 270);
     boolean startedPathToShootingPose = false;
     boolean startedPathFromShootingPose = false;
@@ -34,7 +34,7 @@ public class A_Full extends OpMode {
 
     final double INTAKE_POWER = 0.75;
     final double TRANSFER_POWER = 1.0;
-    final double OUTTAKE_POWER = 0.41;
+    final double OUTTAKE_POWER = 0.40;
 
     private Path pathToShooting;
     private Path pathFromShooting;
@@ -58,6 +58,7 @@ public class A_Full extends OpMode {
             if (!startedMotors) {
                 intake.setPower(INTAKE_POWER);
                 outtake.setPower(OUTTAKE_POWER);
+                transfer.setPower(0);
                 startedMotors = true;
             }
             if (!startedPathToShootingPose) {
@@ -89,7 +90,7 @@ public class A_Full extends OpMode {
         telemetry.addData("Follower Busy: ", follower.isBusy());
         telemetry.addData("Intake Power: ", intake.getPower());
         telemetry.addData("Transfer Power: ", transfer.getPower());
-        telemetry.addData("Outtake Active: ", outtake.getPower());
+        telemetry.addData("Outtake Power: ", outtake.getPower());
         telemetry.addData("Pose: ", follower.pose());
         follower.update();
     }
