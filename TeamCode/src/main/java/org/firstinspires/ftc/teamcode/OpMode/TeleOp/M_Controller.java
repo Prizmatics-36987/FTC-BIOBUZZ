@@ -5,7 +5,6 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_DriveTrain;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Intake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Outtake;
@@ -25,14 +24,15 @@ public class M_Controller extends OpMode {
     boolean transfer_active = false;
 
     final double INTAKE_POWER = 0.75;
-    double outtakePower = 0.65;
+    double outtakePower = 0.40;
     final double TRANSFER_POWER = 1.0;
 
-    private final Pose hivePose = PoseFactory.degrees().of(35, 35, 90);
+    Pose start = Sub_DriveTrain.poseFactory.of(132, 36, 270);
 
     @Override
     public void init() {
         driveTrain = new Sub_DriveTrain(hardwareMap, gamepad1);
+        driveTrain.setPose(start);
         intake = new Sub_Intake(hardwareMap);
         outtake = new Sub_Outtake(hardwareMap);
         transfer = new Sub_Transfer(hardwareMap);

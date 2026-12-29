@@ -1,12 +1,10 @@
 package org.firstinspires.ftc.teamcode.SubSystems;
 
-import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.skeletonarmy.marrow.weaver.PathConfig;
@@ -15,12 +13,11 @@ import com.skeletonarmy.marrow.weaver.Weaver;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Sub_DriveTrain {
+    public static PoseFactory poseFactory = PoseFactory.degrees();
+
     final Follower follower;
 
     final Gamepad gamepad;
-
-    final PoseFactory poseFactory = PoseFactory.degrees();
-    Pose home = poseFactory.of(10, 10, 0);
 
     public Sub_DriveTrain(HardwareMap hardwareMap, Gamepad gamepad1) {
         this.gamepad = gamepad1;
@@ -32,7 +29,14 @@ public class Sub_DriveTrain {
         );
 
         follower = Constants.create(hardwareMap);
-        setHome();
+    }
+
+    public void setPose(Pose pose) {
+        follower.setPose(pose);
+    }
+
+    public Pose getPose() {
+        return follower.pose();
     }
 
     public void drive() {
@@ -42,10 +46,6 @@ public class Sub_DriveTrain {
         }
 
         follower.update();
-    }
-
-    public void setHome() {
-        follower.setPose(home);
     }
 
     private DrivePowers getDrivePowers() {
