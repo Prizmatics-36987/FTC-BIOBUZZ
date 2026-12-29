@@ -10,14 +10,12 @@ import org.firstinspires.ftc.teamcode.SubSystems.Sub_DriveTrain;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Intake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Outtake;
 import org.firstinspires.ftc.teamcode.SubSystems.Sub_Transfer;
-import org.firstinspires.ftc.teamcode.SubSystems.Sub_Turret;
 
 @TeleOp(name="M_Controller", group="Linear OpMode")
 public class M_Controller extends OpMode {
     Sub_DriveTrain driveTrain;
     Sub_Intake intake;
     Sub_Outtake outtake;
-    Sub_Turret turret;
 
     Sub_Transfer transfer;
 
@@ -27,7 +25,7 @@ public class M_Controller extends OpMode {
     boolean transfer_active = false;
 
     final double INTAKE_POWER = 0.75;
-    double outtakePower = 0.40;
+    double outtakePower = 0.65;
     final double TRANSFER_POWER = 1.0;
 
     private final Pose hivePose = PoseFactory.degrees().of(35, 35, 90);
@@ -37,7 +35,6 @@ public class M_Controller extends OpMode {
         driveTrain = new Sub_DriveTrain(hardwareMap, gamepad1);
         intake = new Sub_Intake(hardwareMap);
         outtake = new Sub_Outtake(hardwareMap);
-        turret = new Sub_Turret(hardwareMap);
         transfer = new Sub_Transfer(hardwareMap);
         transfer = new Sub_Transfer(hardwareMap);
     }
@@ -62,11 +59,6 @@ public class M_Controller extends OpMode {
         }
 
         Pose pose = driveTrain.getFollower().pose();
-
-        double targetHeading = Math.atan2(hivePose.y() - pose.y(), hivePose.x() - pose.x());
-        targetHeading = Math.toDegrees(targetHeading - pose.heading());
-        double delta = AngleUnit.normalizeDegrees(targetHeading - turret.getTurretCurrentPositionInDegrees());
-        turret.moveToTarget(delta + turret.getTurretCurrentPositionInDegrees());
 
         telemetry.addData("Pose: ", pose);
         telemetry.addData("Transfer Active: ", transfer_active);
