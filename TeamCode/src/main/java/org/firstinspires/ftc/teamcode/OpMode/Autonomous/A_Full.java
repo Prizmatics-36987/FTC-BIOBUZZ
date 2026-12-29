@@ -21,7 +21,7 @@ public class A_Full extends OpMode {
     final Pose startPose = poseFactory.of(132, 132, 270);
     final Pose shootingPose = poseFactory.of(82, 132, 270); // 2 inches left of center (x=82)
     final Pose intermediateEndPointPose = poseFactory.of(106, 132, 270);
-    final Pose endPose = poseFactory.of(132, 36, 270);
+    final Pose endPose = poseFactory.of(128, 52, 270);
     boolean startedPathToShootingPose = false;
     boolean startedPathFromShootingPose = false;
     boolean startedMotors = false;
@@ -55,7 +55,7 @@ public class A_Full extends OpMode {
 
     @Override
     public void loop() {
-        if (System.currentTimeMillis() - initTime < 14000) {
+        if (System.currentTimeMillis() - initTime < 10000) {
             if (!startedMotors) {
                 intake.setPower(INTAKE_POWER);
                 outtake.setPower(OUTTAKE_POWER);
