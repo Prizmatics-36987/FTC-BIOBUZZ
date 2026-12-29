@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.OpMode.TeleOp;
 
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -27,7 +26,7 @@ public class M_Controller extends OpMode {
     double outtakePower = 0.40;
     final double TRANSFER_POWER = 1.0;
 
-    Pose start = Sub_DriveTrain.poseFactory.of(132, 36, 270);
+    Pose start = Sub_DriveTrain.poseFactory.of(132, 36, 90);
 
     @Override
     public void init() {
@@ -60,7 +59,14 @@ public class M_Controller extends OpMode {
 
         Pose pose = driveTrain.getFollower().pose();
 
-        telemetry.addData("Pose: ", pose);
+        telemetry.addData("x: ", pose.x());
+        telemetry.addData("y: ", pose.y());
+        telemetry.addData(
+                "heading (deg): ",
+                Math.toDegrees(
+                        pose.heading()
+                ) < 180 ? Math.toDegrees(pose.heading()) : (Math.toDegrees(pose.heading()) - 360)
+        );
         telemetry.addData("Transfer Active: ", transfer_active);
         telemetry.addData("Outtake Active: ", outtake_active);
         telemetry.addData("Intake Active: ", intake_active);
