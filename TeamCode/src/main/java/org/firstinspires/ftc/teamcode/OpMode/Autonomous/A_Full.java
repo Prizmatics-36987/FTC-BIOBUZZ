@@ -20,6 +20,7 @@ public class A_Full extends OpMode {
 
     final Pose startPose = poseFactory.of(132, 132, 270);
     final Pose shootingPose = poseFactory.of(82, 132, 270); // 2 inches left of center (x=82)
+    final Pose intermediateEndPointPose = poseFactory.of(106, 132, 270);
     final Pose endPose = poseFactory.of(132, 36, 270);
     boolean startedPathToShootingPose = false;
     boolean startedPathFromShootingPose = false;
@@ -78,10 +79,10 @@ public class A_Full extends OpMode {
                 transfer.stop();
                 outtake.stop();
                 pathFromShooting = Paths.path(
-                        Paths.line(follower.pose(), startPose)
-                                .linear(follower.pose(), startPose),
-                        Paths.line(startPose, endPose)
-                                .linear(startPose, endPose)
+                        Paths.line(follower.pose(), intermediateEndPointPose)
+                                .linear(follower.pose(), intermediateEndPointPose),
+                        Paths.line(intermediateEndPointPose, endPose)
+                                .linear(intermediateEndPointPose, endPose)
                 );
                 follower.follow(pathFromShooting);
                 startedPathFromShootingPose = true;
